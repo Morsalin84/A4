@@ -172,8 +172,8 @@
     display: flex; justify-content: center; align-items: flex-start; position: relative;
   }
   #a4page {
-    width: 8.27in;
-    min-height: 11.69in;
+    width: var(--pw, 8.27in);
+    min-height: var(--ph, 11.69in);
     background: white;
     box-shadow: 0 8px 40px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0,0,0,0.04);
     padding: 0;
@@ -800,7 +800,7 @@
   }
 
   /* ★ একটি ছবি সব বক্সে কপি (Passport / Stamp / Custom) */
-  .clone-panel { max-width: 8.27in; margin: 10px auto 0; background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; padding: 10px 12px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); box-sizing: border-box; }
+  .clone-panel { max-width: var(--pw, 8.27in); margin: 10px auto 0; background: #fff; border: 1px solid var(--gray-200); border-radius: 14px; padding: 10px 12px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); box-sizing: border-box; }
   .clone-panel-title { font-size: 12.5px; font-weight: 700; color: var(--gray-700); text-align: center; margin-bottom: 8px; }
   #a4page.clone-mode .clone-slave { pointer-events: none; }
   #a4page.clone-mode .clone-slave .img-box { cursor: default; }
@@ -846,17 +846,17 @@
   @media print {
     html, body {
       background: white !important; padding: 0 !important; margin: 0 !important;
-      display: block !important; width: 8.27in !important; height: 11.69in !important;
-      max-height: 11.69in !important; overflow: hidden !important;
+      display: block !important; width: var(--pw, 8.27in) !important; height: var(--ph, 11.69in) !important;
+      max-height: var(--ph, 11.69in) !important; overflow: hidden !important;
       -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
     }
     .app-header, .toolbar, .crop-modal, .toast, .bottom-toolbar, .template-modal { display: none !important; }
-    .page-stage { max-width: none !important; width: 8.27in !important; height: 11.69in !important; display: block !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; }
+    .page-stage { max-width: none !important; width: var(--pw, 8.27in) !important; height: var(--ph, 11.69in) !important; display: block !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; }
     #a4page {
       box-shadow: none !important; margin: 0 !important;
       padding: 0 !important;
       transform: none !important; -webkit-transform: none !important;
-      width: 8.27in !important; height: 11.69in !important; max-height: 11.69in !important; min-height: 0 !important;
+      width: var(--pw, 8.27in) !important; height: var(--ph, 11.69in) !important; max-height: var(--ph, 11.69in) !important; min-height: 0 !important;
       overflow: hidden !important;
       page-break-after: avoid !important; page-break-inside: avoid !important;
       break-after: avoid !important; break-inside: avoid !important;
@@ -872,8 +872,8 @@
     #a4page.has-snapshot > .image-block { display: none !important; }
     #a4page.has-snapshot > .print-snapshot {
       display: block !important; position: absolute !important; top: 0 !important; left: 0 !important;
-      width: 8.27in !important; height: 11.69in !important;
-      max-width: 8.27in !important; max-height: 11.69in !important; object-fit: fill !important;
+      width: var(--pw, 8.27in) !important; height: var(--ph, 11.69in) !important;
+      max-width: var(--pw, 8.27in) !important; max-height: var(--ph, 11.69in) !important; object-fit: fill !important;
     }
   }
 </style>
@@ -926,7 +926,14 @@
     </div>
     <div class="cb-body">
       <div class="cb-form">
-        <div class="cb-field" style="grid-column:1 / -1;"><label for="cbName">টেম্পলেটের নাম</label><input type="text" id="cbName" maxlength="40" oninput="cbUpdate()"></div>
+        <div class="cb-field"><label for="cbName">টেম্পলেটের নাম</label><input type="text" id="cbName" maxlength="40" oninput="cbUpdate()"></div>
+        <div class="cb-field"><label for="cbPaper">📄 পেপার সাইজ</label><select id="cbPaper" onchange="cbPaperChange()"><option value="a4">A4 (21×297 মিমি)</option><option value="a3">A3 (297×42 মিমি)</option><option value="a5">A5 (148×21 মিমি)</option><option value="a6">A6 (105×148 মিমি)</option><option value="b5">B5 (176×25 মিমি)</option><option value="letter">Letter (215.9×279.4 মিমি)</option><option value="legal">Legal (215.9×355.6 মিমি)</option><option value="tabloid">Tabloid (279.4×431.8 মিমি)</option><option value="r4">৪R ফটো (৪×৬ ইঞ্চি)</option><option value="r5">৫R ফটো (৫×৭ ইঞ্চি)</option><option value="r6">৬R ফটো (৬×৮ ইঞ্চি)</option><option value="r8">৮R ফটো (৮×১০ ইঞ্চি)</option><option value="custom">✏️ কাস্টম সাইজ…</option></select></div>
+        <div class="cb-field"><label for="cbOrient">পেপারের দিক</label><select id="cbOrient" onchange="cbUpdate()"><option value="port">পোর্ট্রেট (দাঁড়ানো)</option><option value="land">ল্যান্ডস্কেপ (শোয়ানো)</option></select></div>
+        <div id="cbPaperCustom" style="display:none;">
+          <div class="cb-field"><label for="cbPaperUnit">পেপারের একক</label><select id="cbPaperUnit" onchange="cbUpdate()"><option value="mm">মিলিমিটার (মিমি)</option><option value="cm">সেন্টিমিটার (সেমি)</option><option value="in">ইঞ্চি</option></select></div>
+          <div class="cb-field"><label for="cbPaperW">পেপারের প্রস্থ</label><input type="number" id="cbPaperW" min="0" step="any" inputmode="decimal" oninput="cbUpdate()"></div>
+          <div class="cb-field"><label for="cbPaperH">পেপারের উচ্চতা</label><input type="number" id="cbPaperH" min="0" step="any" inputmode="decimal" oninput="cbUpdate()"></div>
+        </div>
         <div class="cb-field"><label for="cbCols">কলাম (ডান-বামে কয়টি)</label><input type="number" id="cbCols" min="1" max="10" step="1" inputmode="numeric" oninput="cbUpdate()"></div>
         <div class="cb-field"><label for="cbRows">সারি (উপর-নিচে কয়টি)</label><input type="number" id="cbRows" min="1" max="15" step="1" inputmode="numeric" oninput="cbUpdate()"></div>
         <div class="cb-field" style="grid-column:1 / -1;"><label for="cbUnit">মাপের একক</label>
@@ -1319,6 +1326,25 @@ const TEMPLATES = {
 };
 
 let currentTemplateKey = 'default';
+/* ★ পেপার সাইজ (ইঞ্চি) — টেম্পলেট অনুযায়ী বদলায়, ডিফল্ট A4 */
+let PAGE = { w: 8.27, h: 11.69 };
+const PAPER_PRESETS = {
+  a3: { n: 'A3', w: 297, h: 420 }, a4: { n: 'A4', w: 210, h: 297 }, a5: { n: 'A5', w: 148, h: 210 },
+  a6: { n: 'A6', w: 105, h: 148 }, b5: { n: 'B5', w: 176, h: 250 },
+  letter: { n: 'Letter', w: 215.9, h: 279.4 }, legal: { n: 'Legal', w: 215.9, h: 355.6 },
+  tabloid: { n: 'Tabloid', w: 279.4, h: 431.8 },
+  r4: { n: '৪R ফটো (৪×৬ ইঞ্চি)', w: 101.6, h: 152.4 }, r5: { n: '৫R ফটো (৫×৭ ইঞ্চি)', w: 127, h: 177.8 },
+  r6: { n: '৬R ফটো (৬×৮ ইঞ্চি)', w: 152.4, h: 203.2 }, r8: { n: '৮R ফটো (৮×১০ ইঞ্চি)', w: 203.2, h: 254 }
+};
+function setPageSize(w, h) {
+  PAGE = { w: w || 8.27, h: h || 11.69 };
+  const r = document.documentElement.style;
+  r.setProperty('--pw', PAGE.w.toFixed(4) + 'in');
+  r.setProperty('--ph', PAGE.h.toFixed(4) + 'in');
+  let st = document.getElementById('pageSizeStyle');
+  if (!st) { st = document.createElement('style'); st.id = 'pageSizeStyle'; document.head.appendChild(st); }
+  st.textContent = `@page { size: ${PAGE.w.toFixed(4)}in ${PAGE.h.toFixed(4)}in; margin: 0; }`;
+}
 
 /* ★ Dynamic BOXES, state, originalSrc */
 const BOXES = [];
@@ -3798,8 +3824,8 @@ async function buildCanvasPhotoOnly() {
 
 async function buildCanvas() {
   if (isExportOnly()) return buildCanvasPhotoOnly();
-  const A4_W = Math.round(8.27 * DPI);
-  const A4_H = Math.round(11.69 * DPI);
+  const A4_W = Math.round(PAGE.w * DPI);
+  const A4_H = Math.round(PAGE.h * DPI);
 
   const canvas = document.createElement('canvas');
   canvas.width = A4_W;
@@ -4224,6 +4250,7 @@ function applyTemplate(key) {
   if (cropSession.active) cancelCrop();
 
   currentTemplateKey = key;
+  setPageSize(template.pageW, template.pageH);
   activeBox = null;
 
   // Rebuild BOXES
@@ -4305,8 +4332,8 @@ document.getElementById('templateModal').addEventListener('click', (e) => {
 function autoFitApply(n, w, h) {
   w = Math.round(w * 10000) / 10000;
   h = Math.round(h * 10000) / 10000;
-  const x = (8.27 - w) / 2;
-  const y = (11.69 - h) / 2;
+  const x = (PAGE.w - w) / 2;
+  const y = (PAGE.h - h) / 2;
   const b = BOXES.find(bb => bb.id === n);
   if (b) { b.x = x; b.y = y; b.w = w; b.h = h; }
   const boxEl = document.getElementById('imgBox' + n);
@@ -4424,14 +4451,15 @@ function buildGridTemplate(o) {
   // পেজ মার্জিন (ইঞ্চি) + গ্রিড কোথায় বসবে (align)
   const mt = o.mt || 0, mb = o.mb || 0, ml = o.ml || 0, mr = o.mr || 0;
   const al = ALIGN_MAP[o.align] || ALIGN_MAP.center;
-  const availW = A4_IN_W - ml - mr;
-  const availH = A4_IN_H - mt - mb;
+  const PW = o.pageW || A4_IN_W, PH = o.pageH || A4_IN_H;
+  const availW = PW - ml - mr;
+  const availH = PH - mt - mb;
   let sx, sy;
   if (al.h === 'left') sx = ml;
-  else if (al.h === 'right') sx = A4_IN_W - mr - gridW;
+  else if (al.h === 'right') sx = PW - mr - gridW;
   else sx = ml + (availW - gridW) / 2;
   if (al.v === 'top') sy = mt;
-  else if (al.v === 'bottom') sy = A4_IN_H - mb - gridH;
+  else if (al.v === 'bottom') sy = PH - mb - gridH;
   else sy = mt + (availH - gridH) / 2;
   const total = o.cols * o.rows;
   // ফ্লো-লেআউট শুধু অনুভূমিকভাবে সেন্টার হলে (বাম/ডানে হলে কম্প্যাক্ট কন্ট্রোল)
@@ -4457,6 +4485,7 @@ function buildGridTemplate(o) {
   if (stacked) t.flow = true;
   t.cols = o.cols; t.rows = o.rows;
   if (o.customFill) t.customFill = true;
+  if (o.pageW && o.pageH) { t.pageW = o.pageW; t.pageH = o.pageH; }
   return t;
 }
 
@@ -4471,9 +4500,10 @@ TEMPLATES.stamp = buildGridTemplate({
   cols: 5, rows: 5, w: 25 * MM, h: 30 * MM, gx: 2 * MM, gy: 2 * MM, clone: true
 });
 
-function tplPreviewHTML(boxes) {
+function tplPreviewHTML(boxes, PW, PH) {
+  PW = PW || A4_IN_W; PH = PH || A4_IN_H;
   return boxes.map(b =>
-    `<div class="tpl-box" style="left:${(b.x / A4_IN_W * 100).toFixed(2)}%; top:${(b.y / A4_IN_H * 100).toFixed(2)}%; width:${(b.w / A4_IN_W * 100).toFixed(2)}%; height:${(b.h / A4_IN_H * 100).toFixed(2)}%;"></div>`
+    `<div class="tpl-box" style="left:${(b.x / PW * 100).toFixed(2)}%; top:${(b.y / PH * 100).toFixed(2)}%; width:${(b.w / PW * 100).toFixed(2)}%; height:${(b.h / PH * 100).toFixed(2)}%;"></div>`
   ).join('');
 }
 function escHTML(s) {
@@ -4654,10 +4684,11 @@ function customToTemplate(d) {
   const total = d.cols * d.rows;
   return buildGridTemplate({
     name: d.name, shortName: d.name, icon: d.clone ? '🧩' : '🔲',
-    desc: `${d.cols}×${d.rows} = ${total}টি · ${fmtN(d.w)}×${fmtN(d.h)} ${UNIT_LABEL[d.unit]}${d.clone ? ' · অটো-কপি' : ''}${d.photoOnly ? ' · শুধু ছবি' : ''}`,
+    desc: `${d.cols}×${d.rows} = ${total}টি · ${fmtN(d.w)}×${fmtN(d.h)} ${UNIT_LABEL[d.unit]}${d.clone ? ' · অটো-কপি' : ''}${d.photoOnly ? ' · শুধু ছবি' : ''}${d.paperName && d.paperName !== 'A4' ? ' · ' + d.paperName : ''}`,
     cols: d.cols, rows: d.rows, w: d.w * k, h: d.h * k, gx: d.gx * k, gy: d.gy * k, clone: !!d.clone,
     mt: (d.mt || 0) * k, mb: (d.mb || 0) * k, ml: (d.ml || 0) * k, mr: (d.mr || 0) * k,
-    align: d.align || 'center', customFill: true
+    align: d.align || 'center', customFill: true,
+    pageW: d.pageW || A4_IN_W, pageH: d.pageH || A4_IN_H
   });
 }
 function registerCustom(d) {
@@ -4681,7 +4712,7 @@ function renderCustomCards() {
     card.setAttribute('role', 'button');
     card.tabIndex = 0;
     card.innerHTML = `
-      <div class="template-preview">${tplPreviewHTML(t.boxes)}</div>
+      <div class="template-preview" style="aspect-ratio:${t.pageW || A4_IN_W} / ${t.pageH || A4_IN_H}">${tplPreviewHTML(t.boxes, t.pageW, t.pageH)}</div>
       <div class="template-name">${t.icon} ${escHTML(d.name)}</div>
       <div class="template-desc">${escHTML(t.desc)}</div>
       <div class="tpl-actions">
@@ -4733,11 +4764,38 @@ function cbRead() {
     mr: parseFloat(cbEl('cbMR').value) || 0,
     align: cbEl('cbAlign').value,
     clone: cbEl('cbClone').checked,
-    photoOnly: cbEl('cbPhotoOnly').checked
+    photoOnly: cbEl('cbPhotoOnly').checked,
+    paper: cbEl('cbPaper').value,
+    landscape: cbEl('cbOrient').value === 'land',
+    paperUnit: cbEl('cbPaperUnit').value,
+    paperW: parseFloat(cbEl('cbPaperW').value),
+    paperH: parseFloat(cbEl('cbPaperH').value),
+    ...cbPaperDims()
   };
 }
 
+function cbPaperDims() {
+  const pv = cbEl('cbPaper').value;
+  const land = cbEl('cbOrient').value === 'land';
+  let w, h, name;
+  if (pv === 'custom') {
+    const k = UNIT_K[cbEl('cbPaperUnit').value] || UNIT_K.mm;
+    w = parseFloat(cbEl('cbPaperW').value) * k; h = parseFloat(cbEl('cbPaperH').value) * k;
+    name = `কাস্টম ${fmtN(parseFloat(cbEl('cbPaperW').value))}×${fmtN(parseFloat(cbEl('cbPaperH').value))} ${UNIT_LABEL[cbEl('cbPaperUnit').value]}`;
+  } else {
+    const q = PAPER_PRESETS[pv] || PAPER_PRESETS.a4;
+    w = q.w * UNIT_K.mm; h = q.h * UNIT_K.mm; name = q.n;
+  }
+  if (land) { const t = w; w = h; h = t; }
+  return { pageW: w, pageH: h, paperName: name };
+}
+function cbPaperChange() {
+  cbEl('cbPaperCustom').style.display = cbEl('cbPaper').value === 'custom' ? 'contents' : 'none';
+  cbUpdate();
+}
 function cbValidate(d) {
+  if (!(d.pageW >= 1 && d.pageH >= 1)) return 'পেপারের প্রস্থ ও উচ্চতা সঠিকভাবে দিন (কমপক্ষে ১ ইঞ্চি)';
+  if (d.pageW > 60 || d.pageH > 60) return 'পেপার সাইজ খুব বড় হয়ে গেছে';
   if (!(d.cols >= 1 && d.cols <= 10)) return 'কলাম ১ থেকে ১০ এর মধ্যে দিন';
   if (!(d.rows >= 1 && d.rows <= 15)) return 'সারি ১ থেকে ১৫ এর মধ্যে দিন';
   if (d.cols * d.rows > 100) return 'মোট বক্স ১০০ এর বেশি হতে পারবে না';
@@ -4748,10 +4806,10 @@ function cbValidate(d) {
   const u = UNIT_LABEL[d.unit];
   const gw = (d.cols * d.w + (d.cols - 1) * d.gx) * k;
   const gh = (d.rows * d.h + (d.rows - 1) * d.gy) * k;
-  const availW = A4_IN_W - (d.ml + d.mr) * k;
-  const availH = A4_IN_H - (d.mt + d.mb) * k;
-  if (availW <= 0) return 'বাম + ডান মার্জিন মিলে A4 এর প্রস্থের চেয়ে বেশি হয়ে গেছে';
-  if (availH <= 0) return 'উপর + নিচ মার্জিন মিলে A4 এর উচ্চতার চেয়ে বেশি হয়ে গেছে';
+  const availW = d.pageW - (d.ml + d.mr) * k;
+  const availH = d.pageH - (d.mt + d.mb) * k;
+  if (availW <= 0) return 'বাম + ডান মার্জিন মিলে পেপারের প্রস্থের চেয়ে বেশি হয়ে গেছে';
+  if (availH <= 0) return 'উপর + নিচ মার্জিন মিলে পেপারের উচ্চতার চেয়ে বেশি হয়ে গেছে';
   if (gw > availW + 0.001) return `সব বক্স মিলে প্রস্থ মার্জিনের ভেতরের জায়গার চেয়ে বেশি (${fmtN(gw / k)} ${u}, সর্বোচ্চ ${fmtN(availW / k)})`;
   if (gh > availH + 0.001) return `সব বক্স মিলে উচ্চতা মার্জিনের ভেতরের জায়গার চেয়ে বেশি (${fmtN(gh / k)} ${u}, সর্বোচ্চ ${fmtN(availH / k)})`;
   return '';
@@ -4765,14 +4823,15 @@ function cbUpdate() {
   cbEl('cbMsg').textContent = err;
   if (err) { prev.innerHTML = ''; info.textContent = ''; return; }
   const t = customToTemplate(d);
+  prev.style.aspectRatio = d.pageW + ' / ' + d.pageH;
   prev.innerHTML = t.boxes.map(b =>
-    `<i style="left:${(b.x / A4_IN_W * 100).toFixed(2)}%; top:${(b.y / A4_IN_H * 100).toFixed(2)}%; width:${(b.w / A4_IN_W * 100).toFixed(2)}%; height:${(b.h / A4_IN_H * 100).toFixed(2)}%;"></i>`
+    `<i style="left:${(b.x / d.pageW * 100).toFixed(2)}%; top:${(b.y / d.pageH * 100).toFixed(2)}%; width:${(b.w / d.pageW * 100).toFixed(2)}%; height:${(b.h / d.pageH * 100).toFixed(2)}%;"></i>`
   ).join('');
   const k = UNIT_K[d.unit];
   const gw = (d.cols * d.w + (d.cols - 1) * d.gx) * k;
   const gh = (d.rows * d.h + (d.rows - 1) * d.gy) * k;
   const u = UNIT_LABEL[d.unit];
-  info.innerHTML = `মোট <b>${d.cols * d.rows}টি</b> বক্স<br>গ্রিডের মাপ ${fmtN(gw / k)} × ${fmtN(gh / k)} ${u}<br>${ALIGN_MAP[d.align] ? ALIGN_MAP[d.align].label : ''}`;
+  info.innerHTML = `পেপার: <b>${d.paperName}</b>${d.landscape ? ' (ল্যান্ডস্কেপ)' : ''}<br>মোট <b>${d.cols * d.rows}টি</b> বক্স<br>গ্রিডের মাপ ${fmtN(gw / k)} × ${fmtN(gh / k)} ${u}<br>${ALIGN_MAP[d.align] ? ALIGN_MAP[d.align].label : ''}`;
 }
 
 function cbUnitChange() {
@@ -4812,6 +4871,12 @@ function openCustomBuilder(editId) {
   cbEl('cbAlign').value = v.align || 'center';
   cbEl('cbClone').checked = !!v.clone;
   cbEl('cbPhotoOnly').checked = !!v.photoOnly;
+  cbEl('cbPaper').value = PAPER_PRESETS[v.paper] || v.paper === 'custom' ? v.paper : 'a4';
+  cbEl('cbOrient').value = v.landscape ? 'land' : 'port';
+  cbEl('cbPaperUnit').value = v.paperUnit || 'mm';
+  cbEl('cbPaperW').value = v.paperW || 210;
+  cbEl('cbPaperH').value = v.paperH || 297;
+  cbEl('cbPaperCustom').style.display = cbEl('cbPaper').value === 'custom' ? 'contents' : 'none';
   cbUpdate();
   cbEl('customBuilderModal').classList.add('active');
   document.body.classList.add('crop-modal-open');
@@ -4859,7 +4924,7 @@ document.addEventListener('keydown', e => {
 /* শুরুতে: সেভ করা কাস্টম টেম্পলেট লোড + কার্ডের প্রিভিউ */
 document.querySelectorAll('[data-preview]').forEach(el => {
   const t = TEMPLATES[el.dataset.preview];
-  if (t) el.innerHTML = tplPreviewHTML(t.boxes);
+  if (t) el.innerHTML = tplPreviewHTML(t.boxes, t.pageW, t.pageH);
 });
 loadCustomDefs().forEach(registerCustom);
 renderCustomCards();
